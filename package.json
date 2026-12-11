@@ -12,8 +12,6 @@
   "dependencies": {
     "@clerk/express": "^2.1.66",
     "@clerk/shared": "^4.31.0",
-    "@workspace/api-zod": "workspace:*",
-    "@workspace/db": "workspace:*",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "drizzle-orm": "catalog:",

@@ -1,6 +1,6 @@
 import { Router, type IRouter } from "express";
 import { desc, eq } from "drizzle-orm";
-
+import { db } from "../lib/db";
 
 const router: IRouter = Router();
 

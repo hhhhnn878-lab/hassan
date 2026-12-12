@@ -2,5 +2,5 @@
   "name": "hassan",
   "main": "dist/index.mjs",
   "compatibility_date": "2026-12-01",
-  "compatibility_flags": ["nodejs_compat"]
+ "compatibility_flags": ["nodejs_compat", "enable_nodejs_process_v2"]
 }

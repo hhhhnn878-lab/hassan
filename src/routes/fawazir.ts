@@ -1,18 +1,6 @@
 import { Router, type IRouter } from "express";
 import { desc, eq } from "drizzle-orm";
-import { db, questionsTable, responsesTable } from "@workspace/db";
-import {
-  CreateQuestionBody,
-  DeleteQuestionParams,
-  GradeResponseBody,
-  GradeResponseParams,
-  GetDashboardSummaryResponse,
-  ListQuestionsResponse,
-  ListResponsesResponse,
-  SubmitResponseBody,
-  UpdateQuestionBody,
-  UpdateQuestionParams,
-} from "@workspace/api-zod";
+
 
 const router: IRouter = Router();
 

@@ -1,18 +1,17 @@
-import app from "./dist/index.mjs";
+import * as entry from "./dist/index.mjs";
+
+const app = entry.default ?? entry.app ?? null;
 
 export default {
   async fetch(request, env, ctx) {
     if (typeof app === "function") {
       return new Promise((resolve) => {
         const url = new URL(request.url);
-        const req = Object.assign(
-          Object.create(null),
-          {
-            method: request.method,
-            url: url.pathname + url.search,
-            headers: Object.fromEntries(request.headers.entries()),
-          }
-        );
+        const req = Object.assign(Object.create(null), {
+          method: request.method,
+          url: url.pathname + url.search,
+          headers: Object.fromEntries(request.headers.entries()),
+        });
         const chunks = [];
         const res = {
           statusCode: 200,

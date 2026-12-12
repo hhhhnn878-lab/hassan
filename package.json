@@ -12,6 +12,7 @@
   "dependencies": {
     "@clerk/express": "^2.1.66",
     "@clerk/shared": "^4.31.0",
+    "@neondatabase/serverless": "^0.10.4",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "drizzle-orm": "^0.36.0",

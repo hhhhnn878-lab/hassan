@@ -1,6 +1,58 @@
 import { Router, type IRouter } from "express";
 import { desc, eq } from "drizzle-orm";
+import {
+  pgTable,
+  serial,
+  text,
+  integer,
+  jsonb,
+  timestamp,
+} from "drizzle-orm/pg-core";
+import { z } from "zod";
 import { db } from "../lib/db";
+
+export const questionsTable = pgTable("questions", {
+  id: serial("id").primaryKey(),
+  question: text("question").notNull(),
+  answer: text("answer").notNull().default(""),
+  points: integer("points").notNull().default(1),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const responsesTable = pgTable("responses", {
+  id: serial("id").primaryKey(),
+  participantName: text("participant_name").notNull(),
+  answers: jsonb("answers").$type<Array<Record<string, unknown>>>().notNull().default([]),
+  score: integer("score").notNull().default(0),
+  maxScore: integer("max_score").notNull().default(0),
+  status: text("status").notNull().default("pending"),
+  submittedAt: timestamp("submitted_at").defaultNow().notNull(),
+});
+
+const ListQuestionsResponse = z.any();
+const CreateQuestionBody = z.object({
+  question: z.string().min(1),
+  answer: z.string().optional(),
+  points: z.number().int().nonnegative().optional(),
+});
+const UpdateQuestionParams = z.object({ id: z.coerce.number().int().positive() });
+const UpdateQuestionBody = z.record(z.string(), z.any());
+const DeleteQuestionParams = z.object({ id: z.coerce.number().int().positive() });
+
+const ListResponsesResponse = z.any();
+const SubmitResponseBody = z.object({
+  participantName: z.string().min(1),
+  answers: z.array(z.record(z.string(), z.any())).default([]),
+});
+const GradeResponseParams = z.object({ id: z.coerce.number().int().positive() });
+const GradeResponseBody = z.object({
+  answers: z.array(
+    z.object({
+      points: z.number().int().nonnegative().default(0),
+    }).passthrough(),
+  ),
+});
+const GetDashboardSummaryResponse = z.any();
 
 const router: IRouter = Router();
 
